@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Khalid | Accountant Portfolio</title>
+    <meta name="description" content="A modern, responsive, bilingual (English / Arabic) accountant portfolio website template. Designed by AMR AL-MUKARDI.">
+    <meta name="author" content="AMR AL-MUKARDI">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="canonical" href="https://ahmed-portfolio-template.vercel.app/">
+
+    <!-- Favicons / App icons -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="600x600" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <!-- Open Graph (Facebook, WhatsApp, LinkedIn, Telegram ...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ahmed Portfolio Template">
+    <meta property="og:title" content="Ahmed Khalid | Accountant Portfolio Template">
+    <meta property="og:description" content="Bilingual (EN / AR) responsive portfolio website template with a working contact form. Designed by AMR AL-MUKARDI.">
+    <meta property="og:url" content="https://ahmed-portfolio-template.vercel.app/">
+    <meta property="og:image" content="https://ahmed-portfolio-template.vercel.app/assets/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ahmed Khalid accountant portfolio template shown on desktop and mobile">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ar_AR">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ahmed Khalid | Accountant Portfolio Template">
+    <meta name="twitter:description" content="Bilingual (EN / AR) responsive portfolio website template. Designed by AMR AL-MUKARDI.">
+    <meta name="twitter:image" content="https://ahmed-portfolio-template.vercel.app/assets/og-image.png">
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+
+    <!-- Tailwind Config: custom animations -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'fade-in': 'fadeIn 0.7s ease-out forwards',
+                        'slide-up': 'slideUp 0.7s ease-out forwards',
+                        'progress-fill': 'progressFill 1.2s ease-out forwards',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'pulse-soft': 'pulseSoft 3s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        progressFill: {
+                            '0%': { width: '0%' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(59, 130, 246, 0.4)' },
+                            '50%': { boxShadow: '0 0 0 16px rgba(59, 130, 246, 0)' },
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        /* ============ GLOBAL & SCROLL ============ */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ============ SCROLL ANIMATIONS ============ */
+        .anim-on-scroll {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+        }
+        .anim-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============ SKILL PROGRESS BARS ============ */
+        .skill-progress-bar {
+            width: 0%;
+            transition: width 1.3s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            border-radius: 9999px;
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+        }
+        [dir="rtl"] .skill-progress-bar {
+            background: linear-gradient(270deg, #2563eb, #7c3aed);
+        }
+
+        /* ============ COLLAPSIBLE SECTIONS ============ */
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), padding 0.5s ease;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .collapsible-content.expanded {
+            max-height: 700px;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .chevron-icon {
+            transition: transform 0.35s ease;
+        }
+        .collapsible-header.expanded .chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        /* ============ NAVIGATION ============ */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #2563eb;
+            transition: width 0.3s ease;
+            border-radius: 1px;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        [dir="rtl"] .nav-link::after {
+            left: auto;
+            right: 0;
+        }
+
+        /* ============ PRINT STYLES ============ */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .collapsible-content {
+                max-height: none !important;
+                overflow: visible !important;
+                padding-top: 0.75rem !important;
+                padding-bottom: 0.75rem !important;
+            }
+            .anim-on-scroll {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .skill-progress-bar {
+                transition: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #111 !important;
+                font-size: 12pt;
+            }
+            .shadow-lg,
+            .shadow-md,
+            .shadow-sm,
+            .shadow-xl {
+                box-shadow: none !important;
+            }
+            section {
+                page-break-inside: avoid;
+                margin-bottom: 1.2rem;
+            }
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+            h1 {
+                font-size: 22pt !important;
+            }
+            h2 {
+                font-size: 16pt !important;
+            }
+            h3 {
+                font-size: 13pt !important;
+            }
+        }
+
+        /* ============ SCROLLBAR ============ */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+
+        /* ============ PROFILE PHOTO FRAME ============
+           Tweak --photo-zoom / --photo-pos / --photo-origin to re-frame
+           your own photo (zoom 1 = no zoom). */
+        .profile-photo {
+            --photo-zoom: 1.7;
+            --photo-pos: 50% 0%;
+            --photo-origin: 50% 5%;
+            object-fit: cover;
+            object-position: var(--photo-pos);
+            transform: scale(var(--photo-zoom));
+            transform-origin: var(--photo-origin);
+        }
+
+        /* ============ CONTACT FORM ============ */
+        .form-status {
+            display: none;
+        }
+        .form-status.show {
+            display: flex;
+        }
+        .hp-field {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ============ LANGUAGE TOGGLE PULSE ============ */
+        @keyframes subtlePulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 14px rgba(37, 99, 235, 0);
+            }
+        }
+        .lang-toggle-pulse {
+            animation: subtlePulse 2.8s infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50/60 text-gray-800 font-sans antialiased min-h-screen">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="no-print sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-gray-200/60 shadow-sm" id="mainNav">
+        <div class="container mx-auto max-w-5xl px-4 py-3 flex items-center justify-between flex-wrap gap-3">
+            <!-- Logo / Name -->
+            <a href="#hero" class="text-xl font-bold text-blue-700 tracking-tight flex items-center gap-2">
+                <i class="fa-solid fa-calculator"></i>
+                <span data-i18n="navBrand">Ahmed Khalid</span>
+            </a>
+
+            <!-- Nav Links (hidden on very small screens, simplified) -->
+            <div class="hidden md:flex items-center gap-5 text-sm font-medium text-gray-600">
+                <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
+                <a href="#skills" class="nav-link" data-i18n="navSkills">Skills</a>
+                <a href="#experience" class="nav-link" data-i18n="navExperience">Experience</a>
+                <a href="#education" class="nav-link" data-i18n="navEducation">Education</a>
+                <a href="#services" class="nav-link" data-i18n="navServices">Services</a>
+                <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
+            </div>
+
+            <!-- Language Toggle -->
+            <button id="langToggle"
+            class="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-full shadow-md
+            hover:bg-blue-700 transition-all duration-300 font-semibold text-sm cursor-pointer
+            rtl:flex-row-reverse lang-toggle-pulse"
+            onclick="switchLanguage()"
+            aria-label="Switch language to Arabic">
+            <i class="fa-solid fa-globe"></i>
+            <span id="langToggleLabel">العربية</span>
+            <i class="fa-solid fa-arrow-right-long text-xs rtl:rotate-180" id="langArrow"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<main class="container mx-auto max-w-5xl px-4 py-6 sm:py-10">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="anim-on-scroll text-center pt-10 pb-10 sm:pt-16 sm:pb-14">
+        <!-- Profile Image: gradient ring + white gap + clipped photo, so the picture never touches the frame edge -->
+        <div class="relative mx-auto mb-8 w-52 h-52 sm:w-64 sm:h-64">
+            <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-blue-500/30 via-indigo-400/20 to-purple-500/30 blur-2xl" aria-hidden="true"></div>
+            <div class="relative w-full h-full rounded-full p-[5px] bg-gradient-to-tr from-blue-600 via-indigo-500 to-purple-500 shadow-2xl">
+                <div class="w-full h-full rounded-full bg-white p-2">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-slate-100">
+                        <img
+                        src="assets/profile.png"
+                        alt="Profile photo of Ahmed Khalid"
+                        class="profile-photo w-full h-full"
+                        data-i18n-alt="profileAlt"
+                        width="1086"
+                        height="1448"
+                        loading="eager"
+                        decoding="async"
+                        fetchpriority="high"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Name -->
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-2 tracking-tight"
+        data-i18n="heroName">
+        Ahmed Khalid
+    </h1>
+
+    <!-- Title -->
+    <p class="text-xl sm:text-2xl text-blue-600 font-semibold mb-3" data-i18n="heroTitle">
+        Certified Public Accountant (CPA)
+    </p>
+
+    <!-- Tagline -->
+    <p class="text-gray-500 max-w-lg mx-auto text-sm sm:text-base mb-6" data-i18n="heroTagline">
+        Precision in numbers • Clarity in strategy • Integrity in every ledger
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contact"
+        class="inline-flex items-center justify-center gap-2 w-full max-w-[16rem] sm:w-auto sm:max-w-none px-6 py-3 bg-blue-600 text-white font-semibold rounded-full
+        shadow-lg hover:bg-blue-700 transition-all duration-300 hover:scale-105">
+        <i class="fa-solid fa-paper-plane"></i> <span data-i18n="heroCTA1">Get in Touch</span>
+    </a>
+    <a href="assets/resume.pdf" download="Ahmed-Khalid-CV.pdf" type="application/pdf"
+    class="inline-flex items-center justify-center gap-2 w-full max-w-[16rem] sm:w-auto sm:max-w-none px-6 py-3 bg-white border-2 border-blue-600 text-blue-600 font-semibold
+    rounded-full shadow-md hover:bg-blue-50 transition-all duration-300 hover:scale-105">
+    <i class="fa-solid fa-download"></i> <span data-i18n="heroCTA2">Download CV</span>
+</a>
+</div>
+
+<!-- Decorative divider -->
+<div class="mx-auto w-20 h-1 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-full mt-8"></div>
+</section>
+
+<!-- ==================== ABOUT / PROFESSIONAL SUMMARY ==================== -->
+<section id="about" class="anim-on-scroll mb-10 sm:mb-12 bg-white/75 backdrop-blur-sm rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+    <div class="flex items-center gap-3 mb-5">
+        <i class="fa-solid fa-user-tie text-2xl text-blue-600"></i>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900" data-i18n="aboutHeading">
+            About Me
+        </h2>
+    </div>
+    <p class="text-gray-700 leading-relaxed text-base sm:text-lg" data-i18n="aboutText">
+        Detail-oriented Certified Public Accountant with over 9 years of experience in financial reporting,
+        auditing, tax planning, and corporate finance. Proven ability to streamline accounting processes,
+        ensure regulatory compliance, and provide strategic financial insights that drive business growth.
+        Trusted advisor to SMEs and large corporations alike, committed to accuracy and ethical practice.
+    </p>
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 text-center">
+        <div class="p-3 bg-blue-50 rounded-xl">
+            <span class="block text-2xl font-extrabold text-blue-600">9+</span>
+            <span class="text-xs text-gray-600 font-medium" data-i18n="statYears">Years Exp.</span>
+        </div>
+        <div class="p-3 bg-green-50 rounded-xl">
+            <span class="block text-2xl font-extrabold text-green-600">150+</span>
+            <span class="text-xs text-gray-600 font-medium" data-i18n="statClients">Clients</span>
+        </div>
+        <div class="p-3 bg-purple-50 rounded-xl">
+            <span class="block text-2xl font-extrabold text-purple-600">300+</span>
+            <span class="text-xs text-gray-600 font-medium" data-i18n="statAudits">Audits</span>
+        </div>
+        <div class="p-3 bg-amber-50 rounded-xl">
+            <span class="block text-2xl font-extrabold text-amber-600">98%</span>
+            <span class="text-xs text-gray-600 font-medium" data-i18n="statSatisfaction">Satisfaction</span>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SKILLS SECTION ==================== -->
+<section id="skills" class="anim-on-scroll mb-10 sm:mb-12 bg-white/75 backdrop-blur-sm rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+    <div class="flex items-center gap-3 mb-6">
+        <i class="fa-solid fa-chart-bar text-2xl text-blue-600"></i>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900" data-i18n="skillsHeading">
+            Accounting Skills
+        </h2>
+    </div>
+    <div class="space-y-5" id="skillsSection">
+        <!-- Skill 1 -->
+        <div>
+            <div class="flex justify-between mb-1.5">
+                <span class="font-semibold text-gray-700 text-sm sm:text-base" data-i18n="skill1">Financial Reporting (IFRS/GAAP)</span>
+                <span class="text-blue-600 font-bold text-sm">95%</span>
+            </div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                <div class="skill-progress-bar" data-width="95" id="skillBar1"></div>
+            </div>
+        </div>
+        <!-- Skill 2 -->
+        <div>
+            <div class="flex justify-between mb-1.5">
+                <span class="font-semibold text-gray-700 text-sm sm:text-base" data-i18n="skill2">Tax Planning & Compliance</span>
+                <span class="text-blue-600 font-bold text-sm">90%</span>
+            </div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                <div class="skill-progress-bar" data-width="90" id="skillBar2"></div>
+            </div>
+        </div>
+        <!-- Skill 3 -->
+        <div>
+            <div class="flex justify-between mb-1.5">
+                <span class="font-semibold text-gray-700 text-sm sm:text-base" data-i18n="skill3">Auditing & Assurance</span>
+                <span class="text-blue-600 font-bold text-sm">88%</span>
+            </div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                <div class="skill-progress-bar" data-width="88" id="skillBar3"></div>
+            </div>
+        </div>
+        <!-- Skill 4 -->
+        <div>
+            <div class="flex justify-between mb-1.5">
+                <span class="font-semibold text-gray-700 text-sm sm:text-base" data-i18n="skill4">QuickBooks & SAP</span>
+                <span class="text-blue-600 font-bold text-sm">92%</span>
+            </div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                <div class="skill-progress-bar" data-width="92" id="skillBar4"></div>
+            </div>
+        </div>
+        <!-- Skill 5 -->
+        <div>
+            <div class="flex justify-between mb-1.5">
+                <span class="font-semibold text-gray-700 text-sm sm:text-base" data-i18n="skill5">Budgeting & Forecasting</span>
+                <span class="text-blue-600 font-bold text-sm">85%</span>
+            </div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                <div class="skill-progress-bar" data-width="85" id="skillBar5"></div>
+            </div>
+        </div>
+        <!-- Skill 6 -->
+        <div>
+            <div class="flex justify-between mb-1.5">
+                <span class="font-semibold text-gray-700 text-sm sm:text-base" data-i18n="skill6">Excel & Data Analysis</span>
+                <span class="text-blue-600 font-bold text-sm">94%</span>
+            </div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                <div class="skill-progress-bar" data-width="94" id="skillBar6"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== WORK EXPERIENCE ==================== -->
+<section id="experience" class="anim-on-scroll mb-10 sm:mb-12 bg-white/75 backdrop-blur-sm rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+    <div class="flex items-center gap-3 mb-6">
+        <i class="fa-solid fa-briefcase text-2xl text-blue-600"></i>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900" data-i18n="expHeading">
+            Work Experience
+        </h2>
+    </div>
+    <div class="space-y-4">
+        <!-- Exp 1 -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
+            <button class="collapsible-header w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-gray-50 transition-colors duration-200 cursor-pointer rtl:text-right"
+            onclick="toggleCollapsible(this)" aria-expanded="false">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5 flex-grow min-w-0">
+                <span class="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full whitespace-nowrap" data-i18n="exp1Date">2021 – Present</span>
+                <span class="font-bold text-gray-800 text-base sm:text-lg" data-i18n="exp1Title">Senior Accountant</span>
+                <span class="text-gray-500 text-sm" data-i18n="exp1Company">Al-Majd Holding, Cairo</span>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon text-gray-400 ml-3 rtl:mr-3 rtl:ml-0 flex-shrink-0"></i>
+        </button>
+        <div class="collapsible-content px-5 bg-gray-50/50">
+            <p class="text-gray-700 leading-relaxed" data-i18n="exp1Desc">
+                Oversee financial reporting for a portfolio of 12 subsidiaries. Manage month-end close, consolidated
+                financial statements, and variance analysis. Implemented new internal controls that reduced discrepancies
+                by 35%. Lead a team of 4 junior accountants and coordinate external audits.
+            </p>
+        </div>
+    </div>
+
+    <!-- Exp 2 -->
+    <div class="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
+        <button class="collapsible-header w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-gray-50 transition-colors duration-200 cursor-pointer rtl:text-right"
+        onclick="toggleCollapsible(this)" aria-expanded="false">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5 flex-grow min-w-0">
+            <span class="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full whitespace-nowrap" data-i18n="exp2Date">2018 – 2021</span>
+            <span class="font-bold text-gray-800 text-base sm:text-lg" data-i18n="exp2Title">Financial Accountant</span>
+            <span class="text-gray-500 text-sm" data-i18n="exp2Company">Deloitte Egypt, Cairo</span>
+        </div>
+        <i class="fa-solid fa-chevron-down chevron-icon text-gray-400 ml-3 rtl:mr-3 rtl:ml-0 flex-shrink-0"></i>
+    </button>
+    <div class="collapsible-content px-5 bg-gray-50/50">
+        <p class="text-gray-700 leading-relaxed" data-i18n="exp2Desc">
+            Conducted statutory audits for clients across manufacturing, retail, and fintech sectors. Prepared
+            detailed audit reports and presented findings to senior management. Assisted in tax filing and
+            compliance reviews for over 40 corporate clients annually.
+        </p>
+    </div>
+</div>
+
+<!-- Exp 3 -->
+<div class="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
+    <button class="collapsible-header w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-gray-50 transition-colors duration-200 cursor-pointer rtl:text-right"
+    onclick="toggleCollapsible(this)" aria-expanded="false">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5 flex-grow min-w-0">
+        <span class="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full whitespace-nowrap" data-i18n="exp3Date">2015 – 2018</span>
+        <span class="font-bold text-gray-800 text-base sm:text-lg" data-i18n="exp3Title">Junior Accountant</span>
+        <span class="text-gray-500 text-sm" data-i18n="exp3Company">Al-Nour Trading, Giza</span>
+    </div>
+    <i class="fa-solid fa-chevron-down chevron-icon text-gray-400 ml-3 rtl:mr-3 rtl:ml-0 flex-shrink-0"></i>
+</button>
+<div class="collapsible-content px-5 bg-gray-50/50">
+    <p class="text-gray-700 leading-relaxed" data-i18n="exp3Desc">
+        Maintained general ledger entries, accounts payable/receivable, and bank reconciliations. Assisted in
+        monthly payroll processing for 200+ employees. Streamlined expense tracking using QuickBooks,
+        improving reporting turnaround by 25%.
+    </p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== EDUCATION & CERTIFICATIONS ==================== -->
+<section id="education" class="anim-on-scroll mb-10 sm:mb-12 bg-white/75 backdrop-blur-sm rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+    <div class="flex items-center gap-3 mb-6">
+        <i class="fa-solid fa-graduation-cap text-2xl text-blue-600"></i>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900" data-i18n="eduHeading">
+            Education & Certifications
+        </h2>
+    </div>
+    <div class="space-y-4">
+        <!-- Edu 1 -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 bg-white rounded-xl border border-gray-100 shadow-sm">
+            <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                <i class="fa-solid fa-certificate text-blue-600 text-xl"></i>
+            </div>
+            <div class="flex-grow">
+                <h3 class="font-bold text-gray-800 text-lg" data-i18n="edu1Degree">CPA – Certified Public Accountant</h3>
+                <p class="text-gray-600" data-i18n="edu1School">AICPA (American Institute of CPAs)</p>
+            </div>
+            <span class="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full whitespace-nowrap self-start sm:self-center" data-i18n="edu1Date">2019</span>
+        </div>
+        <!-- Edu 2 -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 bg-white rounded-xl border border-gray-100 shadow-sm">
+            <div class="flex-shrink-0 w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                <i class="fa-solid fa-building-columns text-green-600 text-xl"></i>
+            </div>
+            <div class="flex-grow">
+                <h3 class="font-bold text-gray-800 text-lg" data-i18n="edu2Degree">Bachelor of Commerce – Accounting</h3>
+                <p class="text-gray-600" data-i18n="edu2School">Cairo University, Egypt</p>
+            </div>
+            <span class="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full whitespace-nowrap self-start sm:self-center" data-i18n="edu2Date">2011 – 2015</span>
+        </div>
+        <!-- Edu 3 -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 bg-white rounded-xl border border-gray-100 shadow-sm">
+            <div class="flex-shrink-0 w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                <i class="fa-solid fa-file-invoice text-purple-600 text-xl"></i>
+            </div>
+            <div class="flex-grow">
+                <h3 class="font-bold text-gray-800 text-lg" data-i18n="edu3Degree">CMA – Certified Management Accountant</h3>
+                <p class="text-gray-600" data-i18n="edu3School">IMA (Institute of Management Accountants)</p>
+            </div>
+            <span class="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full whitespace-nowrap self-start sm:self-center" data-i18n="edu3Date">2020</span>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section id="services" class="anim-on-scroll mb-10 sm:mb-12 bg-white/75 backdrop-blur-sm rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+    <div class="flex items-center gap-3 mb-6">
+        <i class="fa-solid fa-hand-holding-dollar text-2xl text-blue-600"></i>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900" data-i18n="servicesHeading">
+            Services Offered
+        </h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Service 1 -->
+        <div class="p-5 bg-gradient-to-br from-blue-50 to-white rounded-xl border border-blue-100 shadow-sm hover:shadow-md transition-shadow text-center">
+            <i class="fa-solid fa-file-invoice-dollar text-3xl text-blue-600 mb-3"></i>
+            <h3 class="font-bold text-gray-800 mb-2" data-i18n="svc1Title">Financial Auditing</h3>
+            <p class="text-sm text-gray-600" data-i18n="svc1Desc">Comprehensive internal & external audit services to ensure accuracy and compliance.</p>
+        </div>
+        <!-- Service 2 -->
+        <div class="p-5 bg-gradient-to-br from-green-50 to-white rounded-xl border border-green-100 shadow-sm hover:shadow-md transition-shadow text-center">
+            <i class="fa-solid fa-calculator text-3xl text-green-600 mb-3"></i>
+            <h3 class="font-bold text-gray-800 mb-2" data-i18n="svc2Title">Tax Planning</h3>
+            <p class="text-sm text-gray-600" data-i18n="svc2Desc">Strategic tax planning and preparation to minimize liabilities and ensure full compliance.</p>
+        </div>
+        <!-- Service 3 -->
+        <div class="p-5 bg-gradient-to-br from-purple-50 to-white rounded-xl border border-purple-100 shadow-sm hover:shadow-md transition-shadow text-center">
+            <i class="fa-solid fa-chart-pie text-3xl text-purple-600 mb-3"></i>
+            <h3 class="font-bold text-gray-800 mb-2" data-i18n="svc3Title">Bookkeeping</h3>
+            <p class="text-sm text-gray-600" data-i18n="svc3Desc">Accurate daily bookkeeping, reconciliation, and financial record maintenance.</p>
+        </div>
+        <!-- Service 4 -->
+        <div class="p-5 bg-gradient-to-br from-amber-50 to-white rounded-xl border border-amber-100 shadow-sm hover:shadow-md transition-shadow text-center">
+            <i class="fa-solid fa-magnifying-glass-chart text-3xl text-amber-600 mb-3"></i>
+            <h3 class="font-bold text-gray-800 mb-2" data-i18n="svc4Title">Financial Consulting</h3>
+            <p class="text-sm text-gray-600" data-i18n="svc4Desc">Expert advice on budgeting, cash flow management, and investment strategies.</p>
+        </div>
+        <!-- Service 5 -->
+        <div class="p-5 bg-gradient-to-br from-red-50 to-white rounded-xl border border-red-100 shadow-sm hover:shadow-md transition-shadow text-center">
+            <i class="fa-solid fa-building text-3xl text-red-600 mb-3"></i>
+            <h3 class="font-bold text-gray-800 mb-2" data-i18n="svc5Title">Corporate Finance</h3>
+            <p class="text-sm text-gray-600" data-i18n="svc5Desc">Capital structure analysis, mergers & acquisitions support, and financial modeling.</p>
+        </div>
+        <!-- Service 6 -->
+        <div class="p-5 bg-gradient-to-br from-indigo-50 to-white rounded-xl border border-indigo-100 shadow-sm hover:shadow-md transition-shadow text-center">
+            <i class="fa-solid fa-laptop-file text-3xl text-indigo-600 mb-3"></i>
+            <h3 class="font-bold text-gray-800 mb-2" data-i18n="svc6Title">Software Setup</h3>
+            <p class="text-sm text-gray-600" data-i18n="svc6Desc">QuickBooks, SAP, and ERP implementation tailored to your business needs.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== LANGUAGE PROFICIENCY ==================== -->
+<section class="anim-on-scroll mb-10 sm:mb-12 bg-white/75 backdrop-blur-sm rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+    <div class="flex items-center gap-3 mb-6">
+        <i class="fa-solid fa-language text-2xl text-blue-600"></i>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900" data-i18n="langHeading">
+            Language Proficiency
+        </h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <!-- English -->
+        <div class="text-center p-5 bg-white rounded-xl border border-gray-100 shadow-sm">
+            <span class="text-4xl mb-3 block">🇬🇧</span>
+            <h3 class="font-bold text-gray-800 text-lg mb-3" data-i18n="langEN">English</h3>
+            <div class="flex justify-center gap-1.5">
+                <span class="w-6 h-6 rounded-full bg-blue-500"></span>
+                <span class="w-6 h-6 rounded-full bg-blue-500"></span>
+                <span class="w-6 h-6 rounded-full bg-blue-500"></span>
+                <span class="w-6 h-6 rounded-full bg-blue-500"></span>
+                <span class="w-6 h-6 rounded-full bg-gray-300"></span>
+            </div>
+            <p class="text-sm text-gray-500 mt-2 font-medium" data-i18n="langENLevel">Fluent (C1)</p>
+        </div>
+        <!-- Arabic -->
+        <div class="text-center p-5 bg-white rounded-xl border border-gray-100 shadow-sm">
+            <span class="text-4xl mb-3 block">🇸🇦</span>
+            <h3 class="font-bold text-gray-800 text-lg mb-3" data-i18n="langAR">Arabic</h3>
+            <div class="flex justify-center gap-1.5">
+                <span class="w-6 h-6 rounded-full bg-blue-500"></span>
+                <span class="w-6 h-6 rounded-full bg-blue-500"></span>
+                <span class="w-6 h-6 rounded-full bg-blue-500"></span>
+                <span class="w-6 h-6 rounded-full bg-blue-500"></span>
+                <span class="w-6 h-6 rounded-full bg-blue-500"></span>
+            </div>
+            <p class="text-sm text-gray-500 mt-2 font-medium" data-i18n="langARLevel">Native</p>
+        </div>
+        <!-- French -->
+        <div class="text-center p-5 bg-white rounded-xl border border-gray-100 shadow-sm">
+            <span class="text-4xl mb-3 block">🇫🇷</span>
+            <h3 class="font-bold text-gray-800 text-lg mb-3" data-i18n="langFR">French</h3>
+            <div class="flex justify-center gap-1.5">
+                <span class="w-6 h-6 rounded-full bg-blue-500"></span>
+                <span class="w-6 h-6 rounded-full bg-blue-500"></span>
+                <span class="w-6 h-6 rounded-full bg-gray-300"></span>
+                <span class="w-6 h-6 rounded-full bg-gray-300"></span>
+                <span class="w-6 h-6 rounded-full bg-gray-300"></span>
+            </div>
+            <p class="text-sm text-gray-500 mt-2 font-medium" data-i18n="langFRLevel">Basic (A2)</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CONTACT SECTION ==================== -->
+<section id="contact" class="anim-on-scroll mb-10 sm:mb-12 bg-white/75 backdrop-blur-sm rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+    <div class="flex items-center gap-3 mb-6">
+        <i class="fa-solid fa-envelope text-2xl text-blue-600"></i>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900" data-i18n="contactHeading">
+            Get in Touch
+        </h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Contact Info -->
+        <div class="space-y-4">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-envelope text-blue-600 text-lg w-6"></i>
+                <span class="text-gray-700">ahmed.khalid@accountant.com</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-phone text-blue-600 text-lg w-6"></i>
+                <span class="text-gray-700">+20 100 123 4567</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-location-dot text-blue-600 text-lg w-6"></i>
+                <span class="text-gray-700" data-i18n="contactLocation">Cairo, Egypt</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-clock text-blue-600 text-lg w-6"></i>
+                <span class="text-gray-700" data-i18n="contactHours">Sun–Thu, 9:00 AM – 6:00 PM</span>
+            </div>
+            <!-- Social Links -->
+            <div class="flex gap-3 mt-4">
+                <a href="#" class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 hover:bg-blue-200 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 hover:bg-blue-200 transition"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 hover:bg-blue-200 transition"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <!-- Quick Contact Form (Web3Forms) -->
+        <form id="contactForm" class="space-y-3" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="55f0e924-a1fb-4157-8b58-b55d188ed6df">
+            <input type="hidden" name="subject" value="New message from Ahmed-Portfolio-Template">
+            <input type="hidden" name="from_name" value="Ahmed Portfolio Template">
+            <!-- Honeypot (spam protection) -->
+            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <label for="cfName" class="sr-only" data-i18n="formName">Your Name</label>
+            <input id="cfName" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name"
+            placeholder="Your Name" data-i18n-placeholder="formName"
+            class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white">
+
+            <label for="cfEmail" class="sr-only" data-i18n="formEmail">Your Email</label>
+            <input id="cfEmail" name="email" type="email" required maxlength="120" autocomplete="email"
+            placeholder="Your Email" data-i18n-placeholder="formEmail"
+            class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white">
+
+            <label for="cfMessage" class="sr-only" data-i18n="formMsg">Your Message</label>
+            <textarea id="cfMessage" name="message" rows="3" required minlength="10" maxlength="2000"
+            placeholder="Your Message" data-i18n-placeholder="formMsg"
+            class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none bg-white"></textarea>
+
+            <button id="cfSubmit" type="submit"
+            class="w-full py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition shadow-md
+            disabled:opacity-70 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2">
+                <i id="cfIcon" class="fa-solid fa-paper-plane"></i>
+                <span id="cfLabel" data-i18n="formSubmit">Send Message</span>
+            </button>
+
+            <div id="cfStatus" class="form-status items-start gap-2 p-3 rounded-xl text-sm font-medium" role="status" aria-live="polite">
+                <i id="cfStatusIcon" class="mt-0.5"></i>
+                <span id="cfStatusText"></span>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- ==================== TEMPLATE CTA ==================== -->
+<section id="template-cta" class="no-print anim-on-scroll relative overflow-hidden mb-10 sm:mb-12 rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900 text-white shadow-2xl p-8 sm:p-12 text-center">
+    <div class="absolute -top-24 -left-24 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl" aria-hidden="true"></div>
+    <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-purple-500/25 rounded-full blur-3xl" aria-hidden="true"></div>
+    <div class="relative max-w-2xl mx-auto">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-sm font-semibold text-blue-100 mb-5">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span data-i18n="ctaBadge">Portfolio template by AMR AL-MUKARDI</span>
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-4" data-i18n="ctaTitle">
+            Like this template? Let's make it yours.
+        </h2>
+        <p class="text-blue-100/90 leading-relaxed text-base sm:text-lg mb-6" data-i18n="ctaText">
+            This portfolio is a ready-made template. I can customize it for you, with your name, photo, content, colors and Arabic / English versions, or design a fully custom personal website built around your brand.
+        </p>
+        <div class="flex flex-wrap justify-center gap-2 mb-8 text-sm">
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15"><i class="fa-solid fa-palette"></i> <span data-i18n="ctaChip1">Custom design</span></span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15"><i class="fa-solid fa-language"></i> <span data-i18n="ctaChip2">Bilingual EN / AR</span></span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15"><i class="fa-solid fa-mobile-screen"></i> <span data-i18n="ctaChip3">Mobile friendly</span></span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15"><i class="fa-solid fa-rocket"></i> <span data-i18n="ctaChip4">Ready to publish</span></span>
+        </div>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a id="ctaWhatsApp" href="https://wa.me/967737168038" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-green-500 hover:bg-green-600 text-white font-bold rounded-full shadow-lg transition-all duration-300 hover:scale-105">
+                <i class="fa-brands fa-whatsapp text-xl"></i> <span data-i18n="ctaWhatsApp">Chat on WhatsApp</span>
+            </a>
+            <a id="ctaEmail" href="mailto:amralmukardi@gmail.com"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white/10 hover:bg-white/20 border-2 border-white/40 text-white font-bold rounded-full transition-all duration-300 hover:scale-105">
+                <i class="fa-solid fa-envelope"></i> <span data-i18n="ctaEmail">Send an Email</span>
+            </a>
+        </div>
+        <p class="text-blue-200/70 text-sm mt-5" data-i18n="ctaHint">Tell me about your project and I'll get back to you.</p>
+    </div>
+</section>
+
+<!-- ==================== PRINT BUTTON ====================  -->
+<div class="text-center mb-8 no-print">
+    <button onclick="handlePrint()"
+    class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white
+    font-bold text-lg rounded-full shadow-xl hover:shadow-2xl hover:from-blue-700 hover:to-indigo-700
+    transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
+    <i class="fa-solid fa-print text-xl"></i>
+    <span data-i18n="printBtn">Print / Download as PDF</span>
+    <i class="fa-solid fa-download text-xl"></i>
+</button>
+<p class="text-gray-500 text-sm mt-3" data-i18n="printHint">Expands all sections for a complete document.</p>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="text-center text-gray-400 text-sm pb-8">
+    <p>© <span id="currentYear">2026</span> <span data-i18n="footerText">Ahmed Khalid. All rights reserved.</span></p>
+    <p class="no-print mt-3 inline-flex items-center justify-center gap-2 text-gray-500">
+        <img src="favicon.svg" alt="" width="22" height="22" class="w-5 h-5">
+        <span data-i18n="footerCredit">Template designed by</span>
+        <a href="https://wa.me/967737168038" target="_blank" rel="noopener noreferrer"
+        class="font-bold text-blue-600 hover:text-blue-700 transition" data-i18n="authorName">AMR AL-MUKARDI</a>
+    </p>
+</footer>
+</main>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+    (function() {
+        // ================================================================
+        // TRANSLATIONS OBJECT (English & Arabic)
+        // ================================================================
+        const translations = {
+            en: {
+                pageTitle: 'Ahmed Khalid | Accountant Portfolio',
+                navBrand: 'Ahmed Khalid',
+                navAbout: 'About',
+                navSkills: 'Skills',
+                navExperience: 'Experience',
+                navEducation: 'Education',
+                navServices: 'Services',
+                navContact: 'Contact',
+                langToggleLabel: 'العربية',
+                langToggleAria: 'Switch language to Arabic',
+                heroName: 'Ahmed Khalid',
+                heroTitle: 'Certified Public Accountant (CPA)',
+                heroTagline: 'Precision in numbers • Clarity in strategy • Integrity in every ledger',
+                heroCTA1: 'Get in Touch',
+                heroCTA2: 'Download CV',
+                profileAlt: 'Profile photo of Ahmed Khalid',
+                aboutHeading: 'About Me',
+                aboutText: 'Detail-oriented Certified Public Accountant with over 9 years of experience in financial reporting, auditing, tax planning, and corporate finance. Proven ability to streamline accounting processes, ensure regulatory compliance, and provide strategic financial insights that drive business growth. Trusted advisor to SMEs and large corporations alike, committed to accuracy and ethical practice.',
+                statYears: 'Years Exp.',
+                statClients: 'Clients',
+                statAudits: 'Audits',
+                statSatisfaction: 'Satisfaction',
+                skillsHeading: 'Accounting Skills',
+                skill1: 'Financial Reporting (IFRS/GAAP)',
+                skill2: 'Tax Planning & Compliance',
+                skill3: 'Auditing & Assurance',
+                skill4: 'QuickBooks & SAP',
+                skill5: 'Budgeting & Forecasting',
+                skill6: 'Excel & Data Analysis',
+                expHeading: 'Work Experience',
+                exp1Date: '2021 – Present',
+                exp1Title: 'Senior Accountant',
+                exp1Company: 'Al-Majd Holding, Cairo',
+                exp1Desc: 'Oversee financial reporting for a portfolio of 12 subsidiaries. Manage month-end close, consolidated financial statements, and variance analysis. Implemented new internal controls that reduced discrepancies by 35%. Lead a team of 4 junior accountants and coordinate external audits.',
+                exp2Date: '2018 – 2021',
+                exp2Title: 'Financial Accountant',
+                exp2Company: 'Deloitte Egypt, Cairo',
+                exp2Desc: 'Conducted statutory audits for clients across manufacturing, retail, and fintech sectors. Prepared detailed audit reports and presented findings to senior management. Assisted in tax filing and compliance reviews for over 40 corporate clients annually.',
+                exp3Date: '2015 – 2018',
+                exp3Title: 'Junior Accountant',
+                exp3Company: 'Al-Nour Trading, Giza',
+                exp3Desc: 'Maintained general ledger entries, accounts payable/receivable, and bank reconciliations. Assisted in monthly payroll processing for 200+ employees. Streamlined expense tracking using QuickBooks, improving reporting turnaround by 25%.',
+                eduHeading: 'Education & Certifications',
+                edu1Degree: 'CPA – Certified Public Accountant',
+                edu1School: 'AICPA (American Institute of CPAs)',
+                edu1Date: '2019',
+                edu2Degree: 'Bachelor of Commerce – Accounting',
+                edu2School: 'Cairo University, Egypt',
+                edu2Date: '2011 – 2015',
+                edu3Degree: 'CMA – Certified Management Accountant',
+                edu3School: 'IMA (Institute of Management Accountants)',
+                edu3Date: '2020',
+                servicesHeading: 'Services Offered',
+                svc1Title: 'Financial Auditing',
+                svc1Desc: 'Comprehensive internal & external audit services to ensure accuracy and compliance.',
+                svc2Title: 'Tax Planning',
+                svc2Desc: 'Strategic tax planning and preparation to minimize liabilities and ensure full compliance.',
+                svc3Title: 'Bookkeeping',
+                svc3Desc: 'Accurate daily bookkeeping, reconciliation, and financial record maintenance.',
+                svc4Title: 'Financial Consulting',
+                svc4Desc: 'Expert advice on budgeting, cash flow management, and investment strategies.',
+                svc5Title: 'Corporate Finance',
+                svc5Desc: 'Capital structure analysis, mergers & acquisitions support, and financial modeling.',
+                svc6Title: 'Software Setup',
+                svc6Desc: 'QuickBooks, SAP, and ERP implementation tailored to your business needs.',
+                langHeading: 'Language Proficiency',
+                langEN: 'English',
+                langENLevel: 'Fluent (C1)',
+                langAR: 'Arabic',
+                langARLevel: 'Native',
+                langFR: 'French',
+                langFRLevel: 'Basic (A2)',
+                contactHeading: 'Get in Touch',
+                contactLocation: 'Cairo, Egypt',
+                contactHours: 'Sun–Thu, 9:00 AM – 6:00 PM',
+                formName: 'Your Name',
+                formEmail: 'Your Email',
+                formMsg: 'Your Message',
+                formSubmit: 'Send Message',
+                printBtn: 'Print / Download as PDF',
+                printHint: 'Expands all sections for a complete document.',
+                footerText: 'Ahmed Khalid. All rights reserved.',
+                footerCredit: 'Template designed by',
+                authorName: 'AMR AL-MUKARDI',
+                ctaBadge: 'Portfolio template by AMR AL-MUKARDI',
+                ctaTitle: "Like this template? Let's make it yours.",
+                ctaText: 'This portfolio is a ready-made template. I can customize it for you, with your name, photo, content, colors and Arabic / English versions, or design a fully custom personal website built around your brand.',
+                ctaChip1: 'Custom design',
+                ctaChip2: 'Bilingual EN / AR',
+                ctaChip3: 'Mobile friendly',
+                ctaChip4: 'Ready to publish',
+                ctaWhatsApp: 'Chat on WhatsApp',
+                ctaEmail: 'Send an Email',
+                ctaHint: "Tell me about your project and I'll get back to you.",
+                waMsg: "Hello AMR, I saw your portfolio template and I'd like to customize it / request a custom website design.",
+                mailSubject: 'Portfolio template customization / custom website request',
+                mailBody: "Hello AMR,\n\nI saw your portfolio template and I'd like to:\n- Customize this template\n- Request a custom personal website\n\nMy details:\n",
+                formSending: 'Sending...',
+                formSuccess: "Thank you! Your message has been sent. I'll get back to you soon.",
+                formError: 'Sorry, something went wrong. Please try again or contact me by email.',
+                formNetwork: 'Network error. Please check your connection and try again.',
+            },
+            ar: {
+                pageTitle: 'أحمد خالد | محاسب',
+                navBrand: 'أحمد خالد',
+                navAbout: 'عنّي',
+                navSkills: 'المهارات',
+                navExperience: 'الخبرات',
+                navEducation: 'التعليم',
+                navServices: 'الخدمات',
+                navContact: 'تواصل',
+                langToggleLabel: 'English',
+                langToggleAria: 'تبديل اللغة إلى الإنجليزية',
+                heroName: 'أحمد خالد',
+                heroTitle: 'محاسب قانوني معتمد (CPA)',
+                heroTagline: 'دقة في الأرقام • وضوح في الاستراتيجية • نزاهة في كل دفتر',
+                heroCTA1: 'تواصل معي',
+                heroCTA2: 'تحميل السيرة',
+                profileAlt: 'صورة شخصية لأحمد خالد',
+                aboutHeading: 'عنّي',
+                aboutText: 'محاسب قانوني معتمد مهتم بالتفاصيل مع أكثر من 9 سنوات من الخبرة في التقارير المالية والتدقيق والتخطيط الضريبي وتمويل الشركات. قدرة مثبتة على تبسيط العمليات المحاسبية وضمان الامتثال التنظيمي وتقديم رؤى مالية استراتيجية تدفع نمو الأعمال. مستشار موثوق للشركات الصغيرة والمتوسطة والكبيرة على حد سواء، ملتزم بالدقة والممارسة الأخلاقية.',
+                statYears: 'سنوات الخبرة',
+                statClients: 'عميل',
+                statAudits: 'تدقيق',
+                statSatisfaction: 'رضا',
+                skillsHeading: 'المهارات المحاسبية',
+                skill1: 'التقارير المالية (IFRS/GAAP)',
+                skill2: 'التخطيط والامتثال الضريبي',
+                skill3: 'التدقيق والتأكيد',
+                skill4: 'QuickBooks و SAP',
+                skill5: 'إعداد الميزانيات والتنبؤات',
+                skill6: 'Excel وتحليل البيانات',
+                expHeading: 'الخبرات العملية',
+                exp1Date: '2021 – حتى الآن',
+                exp1Title: 'محاسب أول',
+                exp1Company: 'شركة المجد القابضة، القاهرة',
+                exp1Desc: 'الإشراف على التقارير المالية لمحفظة تضم 12 شركة تابعة. إدارة الإقفال الشهري والقوائم المالية الموحدة وتحليل الانحرافات. تطبيق ضوابط داخلية جديدة قللت الفروقات بنسبة 35%. قيادة فريق من 4 محاسبين مبتدئين وتنسيق التدقيق الخارجي.',
+                exp2Date: '2018 – 2021',
+                exp2Title: 'محاسب مالي',
+                exp2Company: 'ديلويت مصر، القاهرة',
+                exp2Desc: 'إجراء تدقيقات قانونية لعملاء في قطاعات التصنيع والتجزئة والتكنولوجيا المالية. إعداد تقارير تدقيق مفصلة وعرض النتائج على الإدارة العليا. المساعدة في تقديم الضرائب ومراجعات الامتثال لأكثر من 40 عميلاً سنوياً.',
+                exp3Date: '2015 – 2018',
+                exp3Title: 'محاسب مبتدئ',
+                exp3Company: 'النور للتجارة، الجيزة',
+                exp3Desc: 'صيانة دفتر الأستاذ العام والحسابات الدائنة والمدينة والتسويات البنكية. المساعدة في معالجة الرواتب الشهرية لأكثر من 200 موظف. تبسيط تتبع المصروفات باستخدام QuickBooks مما حسن وقت إعداد التقارير بنسبة 25%.',
+                eduHeading: 'التعليم والشهادات',
+                edu1Degree: 'CPA – محاسب قانوني معتمد',
+                edu1School: 'AICPA (المعهد الأمريكي للمحاسبين القانونيين)',
+                edu1Date: '2019',
+                edu2Degree: 'بكالوريوس تجارة – محاسبة',
+                edu2School: 'جامعة القاهرة، مصر',
+                edu2Date: '2011 – 2015',
+                edu3Degree: 'CMA – محاسب إداري معتمد',
+                edu3School: 'IMA (معهد المحاسبين الإداريين)',
+                edu3Date: '2020',
+                servicesHeading: 'الخدمات المقدمة',
+                svc1Title: 'التدقيق المالي',
+                svc1Desc: 'خدمات تدقيق داخلي وخارجي شاملة لضمان الدقة والامتثال.',
+                svc2Title: 'التخطيط الضريبي',
+                svc2Desc: 'تخطيط وإعداد ضريبي استراتيجي لتقليل الالتزامات وضمان الامتثال الكامل.',
+                svc3Title: 'مسك الدفاتر',
+                svc3Desc: 'مسك دفاتر يومي دقيق وتسويات وصيانة السجلات المالية.',
+                svc4Title: 'الاستشارات المالية',
+                svc4Desc: 'نصائح خبيرة في إعداد الميزانيات وإدارة التدفق النقدي واستراتيجيات الاستثمار.',
+                svc5Title: 'تمويل الشركات',
+                svc5Desc: 'تحليل هيكل رأس المال ودعم الاندماج والاستحواذ والنمذجة المالية.',
+                svc6Title: 'إعداد البرامج',
+                svc6Desc: 'تنفيذ QuickBooks و SAP وأنظمة ERP المصممة حسب احتياجات عملك.',
+                langHeading: 'إتقان اللغات',
+                langEN: 'الإنجليزية',
+                langENLevel: 'متقن (C1)',
+                langAR: 'العربية',
+                langARLevel: 'لغة أم',
+                langFR: 'الفرنسية',
+                langFRLevel: 'أساسي (A2)',
+                contactHeading: 'تواصل معي',
+                contactLocation: 'القاهرة، مصر',
+                contactHours: 'الأحد–الخميس، 9:00 ص – 6:00 م',
+                formName: 'اسمك',
+                formEmail: 'بريدك الإلكتروني',
+                formMsg: 'رسالتك',
+                formSubmit: 'إرسال الرسالة',
+                printBtn: 'طباعة / تحميل PDF',
+                printHint: 'تُوسّع جميع الأقسام للحصول على مستند كامل.',
+                footerText: 'أحمد خالد. جميع الحقوق محفوظة.',
+                footerCredit: 'تصميم القالب بواسطة',
+                authorName: 'عمرو المكردي',
+                ctaBadge: 'قالب معرض أعمال من تصميم عمرو المكردي',
+                ctaTitle: 'أعجبك هذا القالب؟ دعنا نجعله لك.',
+                ctaText: 'هذا الموقع قالب جاهز للاستخدام. يمكنني تخصيصه لك بما يناسبك من الاسم والصورة والمحتوى والألوان ونسختي العربية والإنجليزية، أو تصميم موقع شخصي خاص بك بالكامل يعبّر عن هويتك.',
+                ctaChip1: 'تصميم مخصص',
+                ctaChip2: 'ثنائي اللغة عربي / إنجليزي',
+                ctaChip3: 'متجاوب مع الجوال',
+                ctaChip4: 'جاهز للنشر',
+                ctaWhatsApp: 'تواصل عبر واتساب',
+                ctaEmail: 'أرسل بريداً إلكترونياً',
+                ctaHint: 'أخبرني عن مشروعك وسأرد عليك في أقرب وقت.',
+                waMsg: 'مرحباً عمرو، شاهدت قالب معرض الأعمال وأرغب في تخصيصه / طلب تصميم موقع شخصي خاص بي.',
+                mailSubject: 'تخصيص قالب معرض الأعمال / طلب تصميم موقع خاص',
+                mailBody: 'مرحباً عمرو،\n\nشاهدت قالب معرض الأعمال وأرغب في:\n- تخصيص هذا القالب\n- طلب تصميم موقع شخصي خاص بي\n\nبياناتي:\n',
+                formSending: 'جارٍ الإرسال...',
+                formSuccess: 'شكراً لك! تم إرسال رسالتك بنجاح وسأرد عليك قريباً.',
+                formError: 'عذراً، حدث خطأ ما. حاول مرة أخرى أو تواصل معي عبر البريد الإلكتروني.',
+                formNetwork: 'خطأ في الاتصال. تحقق من الإنترنت وحاول مرة أخرى.',
+            },
+        };
+
+        // ================================================================
+        // STATE
+        // ================================================================
+        let currentLang = 'en';
+        let skillsAnimated = false;
+
+        // ================================================================
+        // DOM CACHE
+        // ================================================================
+        let langToggleLabel, langArrow, allI18nElements = [];
+
+        // ================================================================
+        // UPDATE ALL TEXT
+        // ================================================================
+        function updateAllTexts() {
+            const t = translations[currentLang];
+            document.title = t.pageTitle;
+            allI18nElements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (key && t[key] !== undefined) el.textContent = t[key];
+            });
+            document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+                const key = el.getAttribute('data-i18n-alt');
+                if (key && t[key] !== undefined) {
+                    el.setAttribute('alt', t[key]);
+                    el.setAttribute('aria-label', t[key]);
+                }
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (key && t[key] !== undefined) el.setAttribute('placeholder', t[key]);
+            });
+            if (langToggleLabel) langToggleLabel.textContent = t.langToggleLabel;
+            refreshContactLinks(t);
+            renderFormStatus();
+            const toggleBtn = document.getElementById('langToggle');
+            if (toggleBtn) toggleBtn.setAttribute('aria-label', t.langToggleAria);
+            const yearEl = document.getElementById('currentYear');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+        }
+
+        // ================================================================
+        // SWITCH LANGUAGE
+        // ================================================================
+        function switchLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            const htmlEl = document.documentElement;
+            if (currentLang === 'ar') {
+                htmlEl.setAttribute('dir', 'rtl');
+                htmlEl.setAttribute('lang', 'ar');
+                if (langArrow) langArrow.classList.add('rtl:rotate-180');
+            } else {
+                htmlEl.setAttribute('dir', 'ltr');
+                htmlEl.setAttribute('lang', 'en');
+                if (langArrow) langArrow.classList.remove('rtl:rotate-180');
+            }
+            updateAllTexts();
+            resetSkillBars();
+            skillsAnimated = false;
+            checkSkillsVisibility();
+        }
+        window.switchLanguage = switchLanguage;
+
+        // ================================================================
+        // SKILL BARS
+        // ================================================================
+        function resetSkillBars() {
+            document.querySelectorAll('.skill-progress-bar').forEach(bar => bar.style.width = '0%');
+        }
+        function animateSkillBars() {
+            if (skillsAnimated) return;
+            skillsAnimated = true;
+            document.querySelectorAll('.skill-progress-bar').forEach((bar, i) => {
+                const w = parseInt(bar.getAttribute('data-width'), 10) || 80;
+                setTimeout(() => { bar.style.width = w + '%'; }, i * 100);
+            });
+        }
+        function checkSkillsVisibility() {
+            const sec = document.getElementById('skillsSection');
+            if (!sec) return;
+            const rect = sec.getBoundingClientRect();
+            const wh = window.innerHeight || document.documentElement.clientHeight;
+            if (rect.top < wh - 100 && rect.bottom > 0) animateSkillBars();
+        }
+
+        // ================================================================
+        // INTERSECTION OBSERVER
+        // ================================================================
+        function setupObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                        if (entry.target.id === 'skillsSection' || entry.target.contains(document.getElementById(
+                                'skillsSection'))) {
+                            animateSkillBars();
+                        }
+                    }
+                });
+            }, { root: null, rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
+            document.querySelectorAll('.anim-on-scroll').forEach(el => observer.observe(el));
+
+            const skillsSec = document.getElementById('skillsSection');
+            if (skillsSec) {
+                const skillsObs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => { if (entry.isIntersecting && !skillsAnimated) animateSkillBars
+                    (); });
+                }, { root: null, rootMargin: '0px 0px -80px 0px', threshold: 0.15 });
+                skillsObs.observe(skillsSec);
+            }
+        }
+
+        // ================================================================
+        // COLLAPSIBLE
+        // ================================================================
+        function toggleCollapsible(header) {
+            const content = header.nextElementSibling;
+            const expanded = content.classList.contains('expanded');
+            if (expanded) {
+                content.classList.remove('expanded');
+                header.classList.remove('expanded');
+                header.setAttribute('aria-expanded', 'false');
+            } else {
+                content.classList.add('expanded');
+                header.classList.add('expanded');
+                header.setAttribute('aria-expanded', 'true');
+            }
+        }
+        window.toggleCollapsible = toggleCollapsible;
+
+        // ================================================================
+        // PRINT
+        // ================================================================
+        function handlePrint() {
+            const contents = document.querySelectorAll('.collapsible-content');
+            const headers = document.querySelectorAll('.collapsible-header');
+            const origStates = [];
+            contents.forEach((c, i) => {
+                origStates.push(c.classList.contains('expanded'));
+                c.classList.add('expanded');
+                if (headers[i]) { headers[i].classList.add('expanded');
+                    headers[i].setAttribute('aria-expanded', 'true'); }
+            });
+            const bars = document.querySelectorAll('.skill-progress-bar');
+            const origWidths = [];
+            bars.forEach(b => { origWidths.push(b.style.width);
+                b.style.width = (parseInt(b.getAttribute('data-width'), 10) || 80) + '%'; });
+            window.print();
+            setTimeout(() => {
+                contents.forEach((c, i) => { if (!origStates[i]) { c.classList.remove('expanded'); if (headers[
+                        i]) { headers[i].classList.remove('expanded');
+                        headers[i].setAttribute('aria-expanded', 'false'); } } });
+                bars.forEach((b, i) => { b.style.width = origWidths[i] || '0%'; });
+                if (skillsAnimated) { resetSkillBars();
+                    skillsAnimated = false;
+                    checkSkillsVisibility(); }
+            }, 300);
+        }
+        window.handlePrint = handlePrint;
+
+        // ================================================================
+        // ACTIVE NAV LINK ON SCROLL
+        // ================================================================
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            let currentId = '';
+            sections.forEach(sec => {
+                const rect = sec.getBoundingClientRect();
+                if (rect.top <= 120) currentId = sec.getAttribute('id');
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active', 'text-blue-600');
+                if (link.getAttribute('href') === '#' + currentId) {
+                    link.classList.add('active', 'text-blue-600');
+                }
+            });
+        }
+
+        // ================================================================
+        // CTA LINKS (WhatsApp / Email follow the active language)
+        // ================================================================
+        const WHATSAPP = '967737168038';
+        const OWNER_EMAIL = 'amralmukardi@gmail.com';
+        function refreshContactLinks(t) {
+            const wa = document.getElementById('ctaWhatsApp');
+            if (wa) wa.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t.waMsg);
+            const em = document.getElementById('ctaEmail');
+            if (em) em.href = 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent(t.mailSubject) +
+                '&body=' + encodeURIComponent(t.mailBody);
+        }
+
+        // ================================================================
+        // CONTACT FORM (Web3Forms)
+        // ================================================================
+        let formStatusKey = null; // 'formSending' | 'formSuccess' | 'formError' | 'formNetwork' | null
+        function renderFormStatus() {
+            const box = document.getElementById('cfStatus');
+            if (!box) return;
+            const txt = document.getElementById('cfStatusText');
+            const icon = document.getElementById('cfStatusIcon');
+            if (!formStatusKey) { box.classList.remove('show'); return; }
+            const t = translations[currentLang];
+            txt.textContent = t[formStatusKey];
+            box.classList.add('show');
+            box.className = 'form-status show items-start gap-2 p-3 rounded-xl text-sm font-medium ' +
+                (formStatusKey === 'formSuccess' ? 'bg-green-50 text-green-700 border border-green-200' :
+                 formStatusKey === 'formSending' ? 'bg-blue-50 text-blue-700 border border-blue-200' :
+                 'bg-red-50 text-red-700 border border-red-200');
+            icon.className = 'mt-0.5 fa-solid ' +
+                (formStatusKey === 'formSuccess' ? 'fa-circle-check' :
+                 formStatusKey === 'formSending' ? 'fa-spinner fa-spin' : 'fa-circle-exclamation');
+        }
+        function setupContactForm() {
+            const form = document.getElementById('contactForm');
+            if (!form) return;
+            const btn = document.getElementById('cfSubmit');
+            const label = document.getElementById('cfLabel');
+            const icon = document.getElementById('cfIcon');
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (form.botcheck && form.botcheck.checked) return; // bot caught by honeypot
+                const t = translations[currentLang];
+                btn.disabled = true;
+                icon.className = 'fa-solid fa-spinner fa-spin';
+                label.textContent = t.formSending;
+                formStatusKey = 'formSending';
+                renderFormStatus();
+                try {
+                    const payload = Object.fromEntries(new FormData(form));
+                    const res = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok && data.success) {
+                        formStatusKey = 'formSuccess';
+                        form.reset();
+                    } else {
+                        formStatusKey = 'formError';
+                    }
+                } catch (err) {
+                    formStatusKey = 'formNetwork';
+                }
+                btn.disabled = false;
+                icon.className = 'fa-solid fa-paper-plane';
+                label.textContent = translations[currentLang].formSubmit;
+                renderFormStatus();
+            });
+        }
+
+        // ================================================================
+        // INIT
+        // ================================================================
+        function init() {
+            langToggleLabel = document.getElementById('langToggleLabel');
+            langArrow = document.getElementById('langArrow');
+            allI18nElements = Array.from(document.querySelectorAll('[data-i18n]'));
+            currentLang = 'en';
+            document.documentElement.setAttribute('dir', 'ltr');
+            document.documentElement.setAttribute('lang', 'en');
+            updateAllTexts();
+            const yearEl = document.getElementById('currentYear');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+            setupObserver();
+            setupContactForm();
+            setTimeout(checkSkillsVisibility, 300);
+            let scrollT;
+            window.addEventListener('scroll', () => {
+                clearTimeout(scrollT);
+                scrollT = setTimeout(() => { checkSkillsVisibility();
+                    updateActiveNav(); }, 150);
+            }, { passive: true });
+            window.addEventListener('resize', checkSkillsVisibility, { passive: true });
+            console.log('✅ Accountant Portfolio initialized successfully.');
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+    })();
+</script>
+</body>
+</html>
